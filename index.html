@@ -146,6 +146,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 .creds span{font-size:13px;color:var(--mute)}
 .crumbs{font-size:13px;color:#cfd8d2;margin-bottom:16px;letter-spacing:.04em}
 .crumbs a{text-decoration:none;color:#fff}
+.tour{position:relative;background:#06140f;aspect-ratio:16/8;overflow:hidden;border:1px solid var(--brass)}
+@media(max-width:700px){.tour{aspect-ratio:4/5}}
+.tour .st{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.tour .st.on{opacity:1}
+.tour .st .im{position:absolute;inset:-4%;background:#0f2b22 center/cover;transform:scale(1.02)}
+.tour .st.on .im{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.tour .st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,15,.15),rgba(6,20,15,.15) 55%,rgba(6,20,15,.85))}
+.tour .cap{position:absolute;left:clamp(18px,3vw,36px);bottom:clamp(60px,6vw,84px);z-index:3;color:#fff;max-width:520px}
+.tour .cap small{font:600 11px Inter;letter-spacing:.22em;color:var(--brass2);text-transform:uppercase}
+.tour .cap b{display:block;font:600 clamp(26px,3vw,40px)/1.05 "Cormorant Garamond",serif;margin:6px 0}
+.tour .cap span{font-size:15px;color:#dbe4de}
+.tour .hs{position:absolute;z-index:3;width:18px;height:18px;border-radius:50%;background:var(--brass2);box-shadow:0 0 0 6px rgba(210,176,124,.35);animation:pl 2s infinite}
+.tour .hs i{position:absolute;left:26px;top:-6px;white-space:nowrap;background:rgba(6,20,15,.85);color:#fff;font:600 12px Inter;font-style:normal;padding:5px 10px;border:1px solid var(--brass)}
+@keyframes pl{50%{box-shadow:0 0 0 12px rgba(210,176,124,.05)}}
+.tour .ph2{position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:var(--brass2);font:600 14px Inter;letter-spacing:.2em;text-transform:uppercase}
+.tour .ctl2{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:12px clamp(18px,3vw,36px);background:rgba(6,20,15,.7)}
+.tour .ctl2 button{background:transparent;border:1px solid rgba(210,176,124,.6);color:#fff;font:600 13px Inter;padding:8px 14px;cursor:pointer}
+.tour .dots{display:flex;gap:6px;flex:1}
+.tour .dots span{flex:1;height:3px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;cursor:pointer}
+.tour .dots span.on::after{content:"";position:absolute;inset:0;background:var(--brass2);animation:fill 7s linear forwards}
+.tour .dots span.done{background:var(--brass2)}
+@keyframes fill{from{transform:translateX(-100%)}to{transform:none}}
+.tabs{display:flex;gap:0;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 18px;font:600 14px Inter;color:var(--mute);cursor:pointer}
+.tabs button.on{color:var(--green);border-color:var(--brass)}
+.scan{aspect-ratio:16/8;border:1px dashed var(--brass);display:grid;place-items:center;text-align:center;background:var(--card);padding:30px}
+.qrbox{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);padding:22px;margin-top:26px}
+.qrbox .qr{background:#fff;padding:8px;border:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px}
+.steps div{counter-increment:s;padding:24px;border:1px solid var(--line);background:var(--card);position:relative}
+.steps div::before{content:counter(s,decimal-leading-zero);font:600 40px "Cormorant Garamond",serif;color:var(--brass);display:block;margin-bottom:6px}
+.steps b{font:600 22px "Cormorant Garamond",serif;display:block;margin-bottom:6px}
+.steps p{font-size:15px;color:var(--mute);margin:0}
+.vs{width:100%;margin-top:26px;background:var(--card)}
+.vs th{background:var(--green);color:var(--cream);font:600 13px Inter;letter-spacing:.06em}
+.vs td:first-child{font-weight:600}
+.vs .y{color:var(--green3);font-weight:600}.vs .n{color:#8a7f6e}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:28px}
+.pk div{background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column}
+.pk div.ft{border:1.5px solid var(--brass);box-shadow:0 18px 40px rgba(15,43,34,.12)}
+.pk h3{font-size:30px}.pk .pr{font:600 44px "Cormorant Garamond",serif;color:var(--green);margin:8px 0 4px}
+.pk ul{padding-left:18px;margin:16px 0 22px;color:var(--ink)}.pk li{margin-bottom:8px;font-size:15px}
+.pk .btn{margin-top:auto;justify-content:center}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font:600 22px "Cormorant Garamond",serif;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--mute)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://www.thesmithestate.com.au/#agent","name":"The Smith Estate","url":"https://www.thesmithestate.com.au","telephone":"+61481212847","email":"jack@thesmithestate.com.au","image":"https://static.wixstatic.com/media/a1ab7b_b5d8c67774f947e7bf9d3eb4e0044418~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/p.jpg","address":{"@type":"PostalAddress","streetAddress":"9-11 Allen St","addressLocality":"Moffat Beach","addressRegion":"QLD","postalCode":"4551","addressCountry":"AU"},"areaServed":["Sunshine Coast","Maroochydore","Mooloolaba","Warana","Kawana","Kunda Park","Caloundra","Moffat Beach"],"slogan":"Generations of Property. One Standard of Excellence."}</script>
 </head>
@@ -155,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <a class="l" href="./commercial-property">Our Collection</a>
 <a class="l" href="./#services">Services</a>
 <a class="l" href="./#principal">About</a>
-<a class="l" href="./#list">List with us</a>
+<a class="l" href="./list-your-property">Market your property</a>
 <a class="l" href="./#contact">Contact</a>
 <a class="btn solid" href="tel:0481212847">0481 212 847</a>
 </div></nav>
@@ -164,7 +211,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <span class="eyebrow" style="color:var(--brass2)">Sunshine Coast commercial property</span>
 <h1>Commercial Real Estate on the Sunshine Coast</h1>
 <p>Offices, warehouses and shopfronts for lease and sale, from Maroochydore to Moffat Beach. Every property comes with the full details up front, so you can make a decision before you inspect.</p>
-<div class="hcta"><a class="btn solid" href="commercial-property">View the collection</a><a class="btn ghost" href="#list">Book an appraisal</a></div>
+<div class="hcta"><a class="btn solid" href="commercial-property">View the collection</a><a class="btn ghost" href="list-your-property">Market your property</a></div>
 </div></header>
 <section class="stats pin"><div class="wrap">
 <div><strong>6</strong><span>Properties available now</span></div>
@@ -198,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <section class="band dark" id="list"><div class="wrap two">
 <div><span class="eyebrow">For owners</span><h2>List with The Smith Estate</h2>
 <p class="lead">Your property gets a page like the ones in our collection: real figures, real photos, the plans, the location and the documents a serious tenant or buyer asks for. Fewer tyre-kickers, more qualified enquiries.</p>
-<div class="hcta"><a class="btn solid" href="#contact">Book an appraisal</a></div></div>
+<div class="hcta"><a class="btn solid" href="list-your-property">How we market your property</a></div></div>
 <div><p class="quote">"Generations of Property. One Standard of Excellence."</p>
 <div class="areas"><span>Maroochydore</span><span>Mooloolaba</span><span>Warana</span><span>Kawana</span><span>Kunda Park</span><span>Moffat Beach</span><span>Caloundra</span><span>Buderim</span></div></div>
 </div></section>
@@ -216,7 +263,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <div class="badge">Mock-up by 360 Media Group · Not live</div>
 <a class="fab" href="tel:0481212847">Call Jack</a>
 <div id="lb" role="dialog" aria-modal="true"><button class="btn" onclick="lb.classList.remove('on')">Close</button><img alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+document.querySelectorAll('.tour').forEach(t=>{const st=[...t.querySelectorAll('.st')],d=[...t.querySelectorAll('.dots span')];let i=0,tm,play=true;const pb=t.querySelector('[data-p]');
+function go(n){i=(n+st.length)%st.length;st.forEach((s,k)=>s.classList.toggle('on',k===i));d.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});clearTimeout(tm);if(play)tm=setTimeout(()=>go(i+1),7000)}
+t.querySelector('[data-n]').onclick=()=>go(i+1);t.querySelector('[data-b]').onclick=()=>go(i-1);d.forEach((x,k)=>x.onclick=()=>go(k));
+pb.onclick=()=>{play=!play;pb.textContent=play?'Pause':'Play';go(i)};go(0)});
+document.querySelectorAll('.tabs').forEach(tb=>tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.t)}));
+document.querySelectorAll('[data-qr]').forEach(q=>{try{new QRCode(q,{text:q.dataset.qr,width:120,height:120,colorDark:'#0f2b22'})}catch(e){}});
 function zoom(s){lb.querySelector('img').src=s;lb.classList.add('on')}
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;document.querySelectorAll('#grid .card[data-kind]').forEach(k=>{k.style.display=(f==='all'||k.dataset.kind.includes(f))?'':'none'})});
 </script>

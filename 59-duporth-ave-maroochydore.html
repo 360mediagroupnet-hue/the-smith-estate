@@ -146,6 +146,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 .creds span{font-size:13px;color:var(--mute)}
 .crumbs{font-size:13px;color:#cfd8d2;margin-bottom:16px;letter-spacing:.04em}
 .crumbs a{text-decoration:none;color:#fff}
+.tour{position:relative;background:#06140f;aspect-ratio:16/8;overflow:hidden;border:1px solid var(--brass)}
+@media(max-width:700px){.tour{aspect-ratio:4/5}}
+.tour .st{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.tour .st.on{opacity:1}
+.tour .st .im{position:absolute;inset:-4%;background:#0f2b22 center/cover;transform:scale(1.02)}
+.tour .st.on .im{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.tour .st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,15,.15),rgba(6,20,15,.15) 55%,rgba(6,20,15,.85))}
+.tour .cap{position:absolute;left:clamp(18px,3vw,36px);bottom:clamp(60px,6vw,84px);z-index:3;color:#fff;max-width:520px}
+.tour .cap small{font:600 11px Inter;letter-spacing:.22em;color:var(--brass2);text-transform:uppercase}
+.tour .cap b{display:block;font:600 clamp(26px,3vw,40px)/1.05 "Cormorant Garamond",serif;margin:6px 0}
+.tour .cap span{font-size:15px;color:#dbe4de}
+.tour .hs{position:absolute;z-index:3;width:18px;height:18px;border-radius:50%;background:var(--brass2);box-shadow:0 0 0 6px rgba(210,176,124,.35);animation:pl 2s infinite}
+.tour .hs i{position:absolute;left:26px;top:-6px;white-space:nowrap;background:rgba(6,20,15,.85);color:#fff;font:600 12px Inter;font-style:normal;padding:5px 10px;border:1px solid var(--brass)}
+@keyframes pl{50%{box-shadow:0 0 0 12px rgba(210,176,124,.05)}}
+.tour .ph2{position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:var(--brass2);font:600 14px Inter;letter-spacing:.2em;text-transform:uppercase}
+.tour .ctl2{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:12px clamp(18px,3vw,36px);background:rgba(6,20,15,.7)}
+.tour .ctl2 button{background:transparent;border:1px solid rgba(210,176,124,.6);color:#fff;font:600 13px Inter;padding:8px 14px;cursor:pointer}
+.tour .dots{display:flex;gap:6px;flex:1}
+.tour .dots span{flex:1;height:3px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;cursor:pointer}
+.tour .dots span.on::after{content:"";position:absolute;inset:0;background:var(--brass2);animation:fill 7s linear forwards}
+.tour .dots span.done{background:var(--brass2)}
+@keyframes fill{from{transform:translateX(-100%)}to{transform:none}}
+.tabs{display:flex;gap:0;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 18px;font:600 14px Inter;color:var(--mute);cursor:pointer}
+.tabs button.on{color:var(--green);border-color:var(--brass)}
+.scan{aspect-ratio:16/8;border:1px dashed var(--brass);display:grid;place-items:center;text-align:center;background:var(--card);padding:30px}
+.qrbox{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);padding:22px;margin-top:26px}
+.qrbox .qr{background:#fff;padding:8px;border:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px}
+.steps div{counter-increment:s;padding:24px;border:1px solid var(--line);background:var(--card);position:relative}
+.steps div::before{content:counter(s,decimal-leading-zero);font:600 40px "Cormorant Garamond",serif;color:var(--brass);display:block;margin-bottom:6px}
+.steps b{font:600 22px "Cormorant Garamond",serif;display:block;margin-bottom:6px}
+.steps p{font-size:15px;color:var(--mute);margin:0}
+.vs{width:100%;margin-top:26px;background:var(--card)}
+.vs th{background:var(--green);color:var(--cream);font:600 13px Inter;letter-spacing:.06em}
+.vs td:first-child{font-weight:600}
+.vs .y{color:var(--green3);font-weight:600}.vs .n{color:#8a7f6e}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:28px}
+.pk div{background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column}
+.pk div.ft{border:1.5px solid var(--brass);box-shadow:0 18px 40px rgba(15,43,34,.12)}
+.pk h3{font-size:30px}.pk .pr{font:600 44px "Cormorant Garamond",serif;color:var(--green);margin:8px 0 4px}
+.pk ul{padding-left:18px;margin:16px 0 22px;color:var(--ink)}.pk li{margin-bottom:8px;font-size:15px}
+.pk .btn{margin-top:auto;justify-content:center}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font:600 22px "Cormorant Garamond",serif;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--mute)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://www.thesmithestate.com.au/#agent","name":"The Smith Estate","url":"https://www.thesmithestate.com.au","telephone":"+61481212847","email":"jack@thesmithestate.com.au","image":"https://static.wixstatic.com/media/a1ab7b_b5d8c67774f947e7bf9d3eb4e0044418~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/p.jpg","address":{"@type":"PostalAddress","streetAddress":"9-11 Allen St","addressLocality":"Moffat Beach","addressRegion":"QLD","postalCode":"4551","addressCountry":"AU"},"areaServed":["Sunshine Coast","Maroochydore","Mooloolaba","Warana","Kawana","Kunda Park","Caloundra","Moffat Beach"],"slogan":"Generations of Property. One Standard of Excellence."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"59 Duporth Avenue, Maroochydore","description":"556 m² freestanding building on 1,032 m² with 18 car parks at 59 Duporth Avenue, Maroochydore. For lease or sale through The Smith Estate.","url":"https://www.thesmithestate.com.au/59-duporth-ave-maroochydore","image":["https://static.wixstatic.com/media/a1ab7b_e22e2dcdeba5460faeac2ee626b8fdee~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/p.jpg","https://static.wixstatic.com/media/a1ab7b_b5d8c67774f947e7bf9d3eb4e0044418~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/p.jpg","https://static.wixstatic.com/media/a1ab7b_e4c62941663d4c82bd92f592763e6474~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/p.jpg","https://static.wixstatic.com/media/a1ab7b_de0b158b4382421daaab90e101b210f4~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/p.jpg"],"offers":{"@type":"Offer","businessFunction":"http://purl.org/goodrelations/v1#LeaseOut http://purl.org/goodrelations/v1#Sell","seller":{"@id":"https://www.thesmithestate.com.au/#agent"}},"spatialCoverage":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"59 Duporth Avenue","addressLocality":"Maroochydore","addressRegion":"QLD","postalCode":"4558","addressCountry":"AU"}}}</script>
@@ -157,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <a class="l" href="./commercial-property">Our Collection</a>
 <a class="l" href="./#services">Services</a>
 <a class="l" href="./#principal">About</a>
-<a class="l" href="./#list">List with us</a>
+<a class="l" href="./list-your-property">Market your property</a>
 <a class="l" href="./#contact">Contact</a>
 <a class="btn solid" href="tel:0481212847">0481 212 847</a>
 </div></nav>
@@ -170,21 +217,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <div class="hcta"><a class="btn solid" href="#enquire">Book an inspection</a><a class="btn ghost" href="#documents">Documents</a></div>
 </div></header>
 <section class="figs pin"><div class="wrap"><div><strong>556 m²</strong><span>Building area</span></div><div><strong>1,032 m²</strong><span>Land area</span></div><div><strong>18</strong><span>On-site car parks</span></div><div><strong>Lease or sale</strong><span>Options available</span></div></div></section>
-<div class="subnav"><div class="wrap"><a href="#overview">Overview</a><a href="#uses">Uses</a><a href="#photos">Photos</a><a href="#plans">Plans</a><a href="#location">Location</a><a href="#documents">Documents</a><a href="#enquire">Enquire</a></div></div>
-<section class="band" id="overview"><div class="wrap two" style="align-items:start">
+<div class="subnav"><div class="wrap"><a href="#walkthrough">Walkthrough</a><a href="#overview">Overview</a><a href="#uses">Uses</a><a href="#photos">Photos</a><a href="#plans">Plans</a><a href="#location">Location</a><a href="#documents">Documents</a><a href="#enquire">Enquire</a></div></div>
+
+<section class="band" id="walkthrough" style="padding-bottom:30px"><div class="wrap"><span class="eyebrow">Walkthrough</span><h2>Take the tour</h2><div class="rule"></div>
+<p class="lead">See the property from the air down to the floor plan before you book an inspection.</p>
+<div class="tabs"><button class="on" data-t="guided">Guided walkthrough</button><button data-t="scan">3D tour</button></div>
+<div data-pane="guided" style="margin-top:18px"><div class="tour">
+<div class="st on"><div class="im" style="background-image:url('https://static.wixstatic.com/media/a1ab7b_e22e2dcdeba5460faeac2ee626b8fdee~mv2.jpg/v1/fill/w_1800,h_900,al_c,q_85,enc_auto/p.jpg')"></div><div class="hs" style="left:48%;top:44%"><i>59 Duporth Avenue</i></div><div class="cap"><small>01 · Arrive</small><b>The site from above</b><span>Maroochydore, Sunshine Coast. 556 m² building area.</span></div></div><div class="st"><div class="im" style="background-image:url('https://static.wixstatic.com/media/a1ab7b_e4c62941663d4c82bd92f592763e6474~mv2.jpg/v1/fill/w_1800,h_900,al_c,q_85,enc_auto/p.jpg')"></div><div class="hs" style="left:30%;top:58%"><i>Entry</i></div><div class="hs" style="left:66%;top:50%"><i>Parking</i></div><div class="cap"><small>02 · Street</small><b>Frontage and access</b><span>Street presence, signage and how customers arrive.</span></div></div><div class="st"><div class="im"></div><div class="ph2">Inside footage coming</div><div class="cap"><small>03 · Inside</small><b>The space</b><span>Interior walkthrough, filmed on site.</span></div></div><div class="st"><div class="im"></div><div class="ph2">Plan footage coming</div><div class="cap"><small>04 · Plan</small><b>Floor plan</b><span>556 m² building area · 1,032 m² land area</span></div></div>
+<div class="ctl2"><button data-b>‹</button><button data-p>Pause</button><div class="dots"><span></span><span></span><span></span><span></span></div><button data-n>›</button></div>
+</div></div>
+<div data-pane="scan" hidden style="margin-top:18px"><div class="scan"><div><b style="font:600 30px 'Cormorant Garamond',serif">3D walkthrough</b><p class="small" style="margin:8px auto 0;max-width:46ch">Walk every room from your phone or laptop. The 3D scan is captured on site and drops in here, so tenants can look around before they ever book a visit.</p></div></div></div>
+<div class="qrbox"><div class="qr" data-qr="https://360mediagroupnet-hue.github.io/the-smith-estate/59-duporth-ave-maroochydore"></div><div><b style="font:600 24px 'Cormorant Garamond',serif">On the signboard</b><p class="small" style="margin:6px 0 0">Every property gets a QR code on its sign. Anyone driving past can scan it and land straight on this page.</p></div></div>
+</div></section>
+<section class="band sand" id="overview"><div class="wrap two" style="align-items:start">
 <div><span class="eyebrow">Property overview</span><h2>The details</h2><div class="rule"></div>
 <table class="kv"><tbody><tr><td>Address</td><td>59 Duporth Avenue, Maroochydore QLD 4558</td></tr><tr><td>Building area</td><td>556 m²</td></tr><tr><td>Land area</td><td>1,032 m²</td></tr><tr><td>Car parking</td><td>18 on-site car parks</td></tr><tr><td>Offer</td><td>For lease or for sale</td></tr><tr><td>Price / rent</td><td>Price on application</td></tr><tr><td>Zoning</td><td><span class="tbc">To confirm</span></td></tr><tr><td>Outgoings</td><td><span class="tbc">To confirm</span></td></tr><tr><td>Availability</td><td><span class="tbc">To confirm</span></td></tr></tbody></table></div>
 <div><span class="eyebrow">At a glance</span><p class="lead">A 556 m² freestanding building on a 1,032 m² site in the Maroochydore CBD fringe, with 18 on-site car parks. Available to lease or buy.</p><p class="small">Property type: Office / Showroom<br>Offer: For lease or sale<br>Price: Price on application</p><a class="btn solid" href="#enquire">Enquire about this property</a></div>
 </div></section>
-<section class="band sand" id="uses"><div class="wrap"><span class="eyebrow">Who it suits</span><h2>Suited to a range of uses</h2><div class="rule"></div><p class="lead">Subject to zoning and council approval.</p>
+<section class="band" id="uses"><div class="wrap"><span class="eyebrow">Who it suits</span><h2>Suited to a range of uses</h2><div class="rule"></div><p class="lead">Subject to zoning and council approval.</p>
 <div class="uses"><div><b>Medical & allied health</b><p>Freestanding with its own parking, so patients park at the door.</p></div><div><b>Professional offices</b><p>Room for a full team plus meeting rooms, five minutes from the CBD.</p></div><div><b>Showroom</b><p>Street presence on Duporth Ave with parking for customers.</p></div><div><b>Owner-occupier or investor</b><p>Buy it for your own business or hold it as an investment.</p></div></div></div></section>
-<section class="band" id="photos"><div class="wrap"><div class="ctl"><div><span class="eyebrow">Gallery</span><h2 style="margin:0">Photos</h2></div><div style="display:flex;gap:8px"><button class="btn" onclick="gal.scrollBy({left:-gal.clientWidth*.9,behavior:'smooth'})">‹ Prev</button><button class="btn" onclick="gal.scrollBy({left:gal.clientWidth*.9,behavior:'smooth'})">Next ›</button></div></div>
+<section class="band sand" id="photos"><div class="wrap"><div class="ctl"><div><span class="eyebrow">Gallery</span><h2 style="margin:0">Photos</h2></div><div style="display:flex;gap:8px"><button class="btn" onclick="gal.scrollBy({left:-gal.clientWidth*.9,behavior:'smooth'})">‹ Prev</button><button class="btn" onclick="gal.scrollBy({left:gal.clientWidth*.9,behavior:'smooth'})">Next ›</button></div></div>
 <div class="gal" id="gal"><figure><img src="https://static.wixstatic.com/media/a1ab7b_e22e2dcdeba5460faeac2ee626b8fdee~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,enc_auto/p.jpg" alt="59 Duporth Avenue, Maroochydore office / showroom" loading="lazy" onclick="zoom(this.src)"><figcaption>59 Duporth Avenue, Maroochydore</figcaption></figure><figure><img src="https://static.wixstatic.com/media/a1ab7b_b5d8c67774f947e7bf9d3eb4e0044418~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,enc_auto/p.jpg" alt="59 Duporth Avenue, Maroochydore photo 2" loading="lazy" onclick="zoom(this.src)"><figcaption>Placeholder photo, to be swapped for this property</figcaption></figure><figure><img src="https://static.wixstatic.com/media/a1ab7b_e4c62941663d4c82bd92f592763e6474~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,enc_auto/p.jpg" alt="59 Duporth Avenue, Maroochydore photo 3" loading="lazy" onclick="zoom(this.src)"><figcaption>Placeholder photo, to be swapped for this property</figcaption></figure><figure><img src="https://static.wixstatic.com/media/a1ab7b_de0b158b4382421daaab90e101b210f4~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,enc_auto/p.jpg" alt="59 Duporth Avenue, Maroochydore photo 4" loading="lazy" onclick="zoom(this.src)"><figcaption>Placeholder photo, to be swapped for this property</figcaption></figure></div></div></section>
-<section class="band sand" id="plans"><div class="wrap two" style="align-items:start"><div><span class="eyebrow">Plans</span><h2>Floor plan</h2><div class="rule"></div><p class="lead">Floor plan, survey plan and site plan, each with a view and download button.</p></div>
+<section class="band" id="plans"><div class="wrap two" style="align-items:start"><div><span class="eyebrow">Plans</span><h2>Floor plan</h2><div class="rule"></div><p class="lead">Floor plan, survey plan and site plan, each with a view and download button.</p></div>
 <div style="border:1px solid var(--brass);padding:50px 24px;text-align:center;background:var(--card)"><b style="font:600 24px 'Cormorant Garamond',serif">Floor plan to come</b><p class="small" style="margin:6px auto 0">Supplied by the owner.</p></div></div></section>
-<section class="band" id="location"><div class="wrap"><span class="eyebrow">Location</span><h2>Maroochydore, Sunshine Coast</h2><div class="rule"></div><p class="lead">Nearby amenities, parking and transport links, with distances.</p>
+<section class="band sand" id="location"><div class="wrap"><span class="eyebrow">Location</span><h2>Maroochydore, Sunshine Coast</h2><div class="rule"></div><p class="lead">Nearby amenities, parking and transport links, with distances.</p>
 <div class="map" style="margin-top:22px"><iframe loading="lazy" title="Map of 59 Duporth Avenue, Maroochydore" src="https://maps.google.com/maps?q=59%20Duporth%20Avenue%2C%20Maroochydore%20QLD%204558&z=15&output=embed"></iframe></div></div></section>
-<section class="band sand" id="documents"><div class="wrap"><span class="eyebrow">Due diligence</span><h2>Documents</h2><div class="rule"></div>
+<section class="band" id="documents"><div class="wrap"><span class="eyebrow">Due diligence</span><h2>Documents</h2><div class="rule"></div>
 <ul class="docs"><li><div><b>Information memorandum (PDF)</b><div class="meta">Available on request</div></div><a class="btn" href="#enquire">Request</a></li><li><div><b>Floor plan</b><div class="meta">Available on request</div></div><a class="btn" href="#enquire">Request</a></li><li><div><b>Outgoings schedule</b><div class="meta">Available on request</div></div><a class="btn" href="#enquire">Request</a></li><li><div><b>Title search and survey plan</b><div class="meta">Available on request</div></div><a class="btn" href="#enquire">Request</a></li><li><div><b>Zoning summary</b><div class="meta">Available on request</div></div><a class="btn" href="#enquire">Request</a></li></ul></div></section>
 <section class="band contact" id="enquire"><div class="wrap two"><div><span class="eyebrow">Inspections by appointment</span><h2>Arrange an inspection</h2><p class="lead">Talk to Jack about rent, terms and fit-out for 59 Duporth Avenue.</p><p>Jack Smith, Principal<br>The Smith Estate</p></div>
 <div><a class="big" href="tel:0481212847">0481 212 847</a><a style="font-size:20px;display:block;margin:8px 0" href="mailto:jack@thesmithestate.com.au?subject=59%20Duporth%20Avenue%2C%20Maroochydore">jack@thesmithestate.com.au</a></div></div></section>
@@ -197,7 +255,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <div class="badge">Mock-up by 360 Media Group · Not live</div>
 <a class="fab" href="tel:0481212847">Call Jack</a>
 <div id="lb" role="dialog" aria-modal="true"><button class="btn" onclick="lb.classList.remove('on')">Close</button><img alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+document.querySelectorAll('.tour').forEach(t=>{const st=[...t.querySelectorAll('.st')],d=[...t.querySelectorAll('.dots span')];let i=0,tm,play=true;const pb=t.querySelector('[data-p]');
+function go(n){i=(n+st.length)%st.length;st.forEach((s,k)=>s.classList.toggle('on',k===i));d.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});clearTimeout(tm);if(play)tm=setTimeout(()=>go(i+1),7000)}
+t.querySelector('[data-n]').onclick=()=>go(i+1);t.querySelector('[data-b]').onclick=()=>go(i-1);d.forEach((x,k)=>x.onclick=()=>go(k));
+pb.onclick=()=>{play=!play;pb.textContent=play?'Pause':'Play';go(i)};go(0)});
+document.querySelectorAll('.tabs').forEach(tb=>tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.t)}));
+document.querySelectorAll('[data-qr]').forEach(q=>{try{new QRCode(q,{text:q.dataset.qr,width:120,height:120,colorDark:'#0f2b22'})}catch(e){}});
 function zoom(s){lb.querySelector('img').src=s;lb.classList.add('on')}
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;document.querySelectorAll('#grid .card[data-kind]').forEach(k=>{k.style.display=(f==='all'||k.dataset.kind.includes(f))?'':'none'})});
 </script>
