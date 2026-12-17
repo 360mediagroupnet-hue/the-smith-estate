@@ -1,0 +1,7 @@
+# Mock-up: keep out of Google until launch.
+User-agent: *
+Disallow: /
+# At launch replace with:
+# User-agent: *
+# Allow: /
+# Sitemap: https://www.thesmithestate.com.au/sitemap.xml
